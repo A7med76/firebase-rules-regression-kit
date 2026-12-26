@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /files/{uid}/{filename} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid && resource == null && request.resource.size < 1024 && request.resource.contentType == 'text/plain';
+      allow update, delete: if false;
+    }
+  }
+}
